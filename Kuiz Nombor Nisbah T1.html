@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombor Nisbah T1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, encouraging — a classroom exercise, not a test hall.
+   IDEA: the student's own buku latihan: squared paper, a red margin line, a blue exercise-book cover.
+   PICTURE: the worksheet itself — big tappable answers on grid paper, with a pencil pad per question.
+   COLOUR and TYPE: cover blue #2456c9, margin red #d9443a (also "salah"), tick green; Lexend for easy reading.
+   LAYOUT: compact header, sticky section tabs, one section at a time, sticky SEMAK bar at the bottom. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcff,#11161f);--grid:light-dark(#e6ecf7,#1b2331);--ink:light-dark(#172033,#e6ebf5);
+--mute:light-dark(#5b6478,#9aa5b8);--blue:light-dark(#2456c9,#7aa2ff);--blueS:light-dark(#e7eefc,#1c2840);
+--red:light-dark(#d9443a,#ff7a70);--redS:light-dark(#fde9e7,#3a1f1e);--green:light-dark(#1f8a4c,#5fd08f);
+--greenS:light-dark(#e3f5ea,#163223);--card:light-dark(#ffffff,#161d29);--line:light-dark(#d5dceb,#2a3446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;
+background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-color:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .12em}
+.fr i{font-style:normal}.fr i:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) 0;position:relative}
+header h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:700;text-wrap:balance}
+header p{margin:6px 0 16px;opacity:.9;font-size:16px}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;max-width:640px;padding-bottom:18px}
+.who label{font-size:13px;opacity:.9;display:block}
+.who input{width:100%;min-height:44px;border-radius:10px;border:0;padding:8px 12px;font-size:16px;background:#fff;color:#172033}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px) 10px;box-shadow:0 6px 14px -10px #0008}
+nav a{flex:none;text-decoration:none;color:#fff;border-radius:999px;padding:9px 16px;min-height:44px;display:flex;align-items:center;gap:8px;background:#ffffff22;font-size:15px}
+nav a.on{background:#fff;color:#2456c9;font-weight:700}
+nav small{font-size:13px;opacity:.85}
+</style>
+<header>
+  <h1>Nombor Nisbah</h1>
+  <p>Matematik Tingkatan 1 · Bab 1 · Latihan interaktif dengan semakan automatik</p>
+  <div class="who">
+    <div><label for="nama">Nama</label><input id="nama" autocomplete="off" placeholder="Tulis nama anda"></div>
+    <div><label for="kelas">Kelas</label><input id="kelas" autocomplete="off" placeholder="1 Bestari"></div>
+  </div>
+</header>
+<nav id="tabs"></nav>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px) 140px;border-left:2px solid var(--red)}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:15px;color:var(--mute)}
+.intro b{color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.q h3{margin:0 0 10px;font-size:17px;font-weight:500;display:flex;gap:10px}
+.q h3 .n{flex:none;font-weight:700;color:var(--blue)}
+.mk{color:var(--mute);font-size:14px;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;text-align:left;cursor:pointer}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--blue);color:var(--blue);font-size:14px}
+.opt.sel{border-color:var(--blue);background:var(--blueS)}.opt.sel b{background:var(--blue);color:#fff}
+.part{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.part p{margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0}
+.row label{font-size:14px;font-weight:500;color:var(--mute);min-width:9em}
+.row input{flex:1 1 220px;max-width:340px;min-height:48px;border-radius:10px;border:2px solid #e3a03c;background:light-dark(#fffaf0,#221d14);padding:8px 12px;font-size:18px}
+.st{font-size:14px;font-weight:700}
+.ok .opt.sel,.row.ok input{border-color:var(--green);background:var(--greenS)}
+.ok .opt.sel b{background:var(--green);border-color:var(--green)}
+.bad .opts,.row.bad input{box-shadow:0 0 0 2px var(--red);border-radius:12px}
+.st.ok{color:var(--green)}.st.bad{color:var(--red)}.st.empty{color:var(--blue)}
+.locked{pointer-events:none}
+.sol{margin-top:10px;background:var(--blueS);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:15px}
+.sol strong{display:block;color:var(--blue);margin-bottom:4px}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tb{min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tb svg{width:18px;height:18px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.row label{min-width:0;width:100%}.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.pad{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.pad canvas{display:block;width:100%;height:240px;touch-action:none;cursor:crosshair;
+background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px}
+.padbar{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-top:1px solid var(--line);align-items:center}
+.padbar .tb.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.padbar span{font-size:13px;color:var(--mute);margin-left:auto}
+</style>
+<main id="main"></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 20px -14px #0006;
+padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center}
+.go{min-height:50px;padding:0 26px;border:0;border-radius:12px;background:#e07b1f;color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.go:active{transform:translateY(1px)}
+.meta{font-size:15px;color:var(--mute)}.meta b{color:var(--ink);font-size:18px}
+.track{width:140px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--green);transition:width .4s}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(440px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 50px #0005}
+dialog::backdrop{background:#0006}
+dialog h2{margin:0 0 8px;font-size:22px}dialog p{margin:6px 0;font-size:16px}
+</style>
+<div class="bar" id="bar">
+  <button class="go" id="semak">Semak Jawapan</button>
+  <div class="meta">Betul <b id="skor">0 / 0</b></div>
+  <div class="track" aria-hidden="true"><i id="trk" style="width:0"></i></div>
+  <div class="meta">Cubaan <b id="cub">0</b></div>
+</div>
+<dialog id="dlg"><h2 id="dt"></h2><div id="db"></div><p style="text-align:right;margin-top:14px"><button class="go" id="dok">OK</button></p></dialog>
+
+<style>
+.res table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:16px}
+.res th,.res td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}.res td.n,.res th.n{text-align:right;white-space:nowrap}
+.res tfoot td{font-weight:700;font-size:18px}
+.res pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.5 Lexend,sans-serif}
+</style>
+
+<script>
+{
+const D = {"A": [{"q": "Antara yang berikut, yang manakah integer?", "o": ["2.5", "−7", "<span class=\"fr\"><i>3</i><i>4</i></span>", "−0.1"], "a": "B"}, {"q": "Antara yang berikut, yang manakah <b>bukan</b> integer?", "o": ["−12", "0", "15", "−<span class=\"fr\"><i>1</i><i>2</i></span>"], "a": "D"}, {"q": "Suhu 8°C di bawah sifar diwakili oleh", "o": ["8", "−8", "+8", "0.8"], "a": "B"}, {"q": "Keuntungan RM50 ditulis sebagai +50. Kerugian RM30 ditulis sebagai", "o": ["+30", "−30", "30", "−50"], "a": "B"}, {"q": "Pernyataan manakah yang benar?", "o": ["−5 &gt; −2", "−3 &lt; −7", "0 &gt; −4", "−1 &lt; −9"], "a": "C"}, {"q": "Susun −3, 5, −8, 0, 2 dalam tertib menaik.", "o": ["−3, −8, 0, 2, 5", "−8, −3, 0, 2, 5", "5, 2, 0, −3, −8", "0, −3, 2, 5, −8"], "a": "B"}, {"q": "Yang manakah integer paling kecil?", "o": ["−15", "−9", "4", "−20"], "a": "D"}, {"q": "Pada satu garis nombor, integer manakah yang terletak 4 unit di sebelah kiri 1?", "o": ["5", "−3", "−4", "3"], "a": "B"}, {"q": "Senaraikan semua integer di antara −4 dan 2.", "o": ["−3, −2, −1, 0, 1", "−4, −3, −2, −1, 0, 1, 2", "−3, −2, −1, 1", "−4, −3, −2, −1, 0, 1"], "a": "A"}, {"q": "(−8) + 5 =", "o": ["−13", "13", "−3", "3"], "a": "C"}, {"q": "(−6) − (−9) =", "o": ["−15", "15", "−3", "3"], "a": "D"}, {"q": "(−7) × (−4) =", "o": ["−28", "28", "−11", "11"], "a": "B"}, {"q": "(−56) ÷ 8 =", "o": ["7", "−7", "−48", "−64"], "a": "B"}, {"q": "12 + (−5) × 3 =", "o": ["21", "−3", "3", "−21"], "a": "B"}, {"q": "(−20) ÷ (−4) − 6 =", "o": ["−11", "1", "−1", "11"], "a": "C"}, {"q": "3 × [(−2) + 7] =", "o": ["15", "−15", "19", "1"], "a": "A"}, {"q": "(−3) + 8 = 8 + (−3) ialah contoh", "o": ["Hukum Kalis Tukar Tertib", "Hukum Kalis Sekutuan", "Hukum Kalis Agihan", "Hukum Identiti"], "a": "A"}, {"q": "5 × [4 + (−2)] = 5 × 4 + 5 × (−2) ialah contoh", "o": ["Hukum Kalis Tukar Tertib", "Hukum Kalis Sekutuan", "Hukum Kalis Agihan", "Hukum Identiti"], "a": "C"}, {"q": "(−9) × 1 = −9 menunjukkan", "o": ["identiti tambahan", "identiti pendaraban", "songsangan tambahan", "Hukum Kalis Tukar Tertib"], "a": "B"}, {"q": "Songsangan tambahan bagi −13 ialah", "o": ["−13", "<span class=\"fr\"><i>1</i><i>13</i></span>", "13", "0"], "a": "C"}, {"q": "Hitung 25 × 47 × 4 dengan kaedah yang paling cekap.", "o": ["4 700", "470", "47 000", "1 175"], "a": "A"}, {"q": "Sebuah lif berada di aras 3. Lif itu turun 5 aras dan kemudian naik 2 aras. Di aras manakah lif itu sekarang?", "o": ["0", "−2", "10", "4"], "a": "A"}, {"q": "Suhu pada waktu pagi ialah −4°C. Suhu itu naik sebanyak 9°C pada waktu tengah hari. Berapakah suhu pada waktu tengah hari?", "o": ["−13°C", "13°C", "5°C", "−5°C"], "a": "C"}, {"q": "Antara yang berikut, yang manakah pecahan negatif?", "o": ["<span class=\"fr\"><i>3</i><i>5</i></span>", "−(−<span class=\"fr\"><i>2</i><i>7</i></span>)", "−<span class=\"fr\"><i>4</i><i>9</i></span>", "<span class=\"fr\"><i>8</i><i>3</i></span>"], "a": "C"}, {"q": "Pernyataan manakah yang benar?", "o": ["−<span class=\"fr\"><i>1</i><i>2</i></span> &lt; −<span class=\"fr\"><i>2</i><i>3</i></span>", "−<span class=\"fr\"><i>1</i><i>2</i></span> &gt; −<span class=\"fr\"><i>2</i><i>3</i></span>", "−<span class=\"fr\"><i>1</i><i>2</i></span> = −<span class=\"fr\"><i>2</i><i>3</i></span>", "−<span class=\"fr\"><i>2</i><i>3</i></span> &gt; 0"], "a": "B"}, {"q": "Susun −<span class=\"fr\"><i>3</i><i>4</i></span>, <span class=\"fr\"><i>1</i><i>2</i></span>, −<span class=\"fr\"><i>1</i><i>3</i></span>, <span class=\"fr\"><i>5</i><i>6</i></span> dalam tertib menaik.", "o": ["−<span class=\"fr\"><i>1</i><i>3</i></span>, −<span class=\"fr\"><i>3</i><i>4</i></span>, <span class=\"fr\"><i>1</i><i>2</i></span>, <span class=\"fr\"><i>5</i><i>6</i></span>", "−<span class=\"fr\"><i>3</i><i>4</i></span>, −<span class=\"fr\"><i>1</i><i>3</i></span>, <span class=\"fr\"><i>1</i><i>2</i></span>, <span class=\"fr\"><i>5</i><i>6</i></span>", "<span class=\"fr\"><i>5</i><i>6</i></span>, <span class=\"fr\"><i>1</i><i>2</i></span>, −<span class=\"fr\"><i>1</i><i>3</i></span>, −<span class=\"fr\"><i>3</i><i>4</i></span>", "−<span class=\"fr\"><i>3</i><i>4</i></span>, <span class=\"fr\"><i>1</i><i>2</i></span>, −<span class=\"fr\"><i>1</i><i>3</i></span>, <span class=\"fr\"><i>5</i><i>6</i></span>"], "a": "B"}, {"q": "−<span class=\"fr\"><i>2</i><i>3</i></span> + <span class=\"fr\"><i>1</i><i>4</i></span> =", "o": ["−<span class=\"fr\"><i>5</i><i>12</i></span>", "<span class=\"fr\"><i>5</i><i>12</i></span>", "−<span class=\"fr\"><i>1</i><i>7</i></span>", "−<span class=\"fr\"><i>11</i><i>12</i></span>"], "a": "A"}, {"q": "<span class=\"fr\"><i>3</i><i>5</i></span> − (−<span class=\"fr\"><i>1</i><i>2</i></span>) =", "o": ["<span class=\"fr\"><i>1</i><i>10</i></span>", "1<span class=\"fr\"><i>1</i><i>10</i></span>", "−<span class=\"fr\"><i>1</i><i>10</i></span>", "<span class=\"fr\"><i>2</i><i>3</i></span>"], "a": "B"}, {"q": "(−<span class=\"fr\"><i>4</i><i>7</i></span>) × <span class=\"fr\"><i>21</i><i>8</i></span> =", "o": ["−1<span class=\"fr\"><i>1</i><i>2</i></span>", "1<span class=\"fr\"><i>1</i><i>2</i></span>", "−<span class=\"fr\"><i>3</i><i>8</i></span>", "−<span class=\"fr\"><i>2</i><i>3</i></span>"], "a": "A"}, {"q": "(−<span class=\"fr\"><i>5</i><i>6</i></span>) ÷ (−<span class=\"fr\"><i>10</i><i>3</i></span>) =", "o": ["−<span class=\"fr\"><i>1</i><i>4</i></span>", "<span class=\"fr\"><i>1</i><i>4</i></span>", "<span class=\"fr\"><i>25</i><i>9</i></span>", "−4"], "a": "B"}, {"q": "Nombor manakah yang terletak di antara −<span class=\"fr\"><i>1</i><i>2</i></span> dan −<span class=\"fr\"><i>1</i><i>4</i></span>?", "o": ["−<span class=\"fr\"><i>1</i><i>3</i></span>", "−<span class=\"fr\"><i>2</i><i>3</i></span>", "−<span class=\"fr\"><i>1</i><i>5</i></span>", "0"], "a": "A"}, {"q": "1<span class=\"fr\"><i>1</i><i>2</i></span> − 2<span class=\"fr\"><i>3</i><i>4</i></span> =", "o": ["1<span class=\"fr\"><i>1</i><i>4</i></span>", "−1<span class=\"fr\"><i>1</i><i>4</i></span>", "−1<span class=\"fr\"><i>3</i><i>4</i></span>", "4<span class=\"fr\"><i>1</i><i>4</i></span>"], "a": "B"}, {"q": "Sebuah tangki berisi air <span class=\"fr\"><i>3</i><i>4</i></span> penuh. Air sebanyak <span class=\"fr\"><i>1</i><i>3</i></span> daripada isi padu tangki itu digunakan. Berapakah pecahan tangki yang masih berisi air?", "o": ["<span class=\"fr\"><i>5</i><i>12</i></span>", "<span class=\"fr\"><i>1</i><i>4</i></span>", "<span class=\"fr\"><i>2</i><i>7</i></span>", "<span class=\"fr\"><i>7</i><i>12</i></span>"], "a": "A"}, {"q": "Perpuluhan manakah yang paling kecil?", "o": ["−0.5", "−0.05", "−0.55", "−0.505"], "a": "C"}, {"q": "−3.6 + 1.25 =", "o": ["−4.85", "2.35", "−2.35", "4.85"], "a": "C"}, {"q": "2.4 − (−0.75) =", "o": ["1.65", "3.15", "−3.15", "−1.65"], "a": "B"}, {"q": "(−1.2) × 0.5 =", "o": ["0.6", "−6", "−0.6", "−0.06"], "a": "C"}, {"q": "(−4.8) ÷ (−0.6) =", "o": ["−8", "0.8", "8", "−0.8"], "a": "C"}, {"q": "Ungkapkan −0.375 sebagai pecahan dalam bentuk termudah.", "o": ["−<span class=\"fr\"><i>3</i><i>8</i></span>", "−<span class=\"fr\"><i>3</i><i>5</i></span>", "−<span class=\"fr\"><i>37</i><i>100</i></span>", "−<span class=\"fr\"><i>5</i><i>8</i></span>"], "a": "A"}, {"q": "Ungkapkan −<span class=\"fr\"><i>7</i><i>20</i></span> sebagai perpuluhan.", "o": ["−0.35", "−0.7", "−3.5", "−0.035"], "a": "A"}, {"q": "Antara yang berikut, yang manakah <b>bukan</b> nombor nisbah?", "o": ["−7", "0.6", "−<span class=\"fr\"><i>4</i><i>9</i></span>", "π"], "a": "D"}, {"q": "Nombor nisbah boleh ditulis dalam bentuk <i>p</i>/<i>q</i> dengan keadaan <i>p</i> dan <i>q</i> ialah integer dan <i>q</i> ialah", "o": ["0", "integer bukan sifar", "sentiasa negatif", "perpuluhan"], "a": "B"}, {"q": "0.4 × (−<span class=\"fr\"><i>3</i><i>8</i></span>) + <span class=\"fr\"><i>1</i><i>2</i></span> =", "o": ["<span class=\"fr\"><i>7</i><i>20</i></span>", "−<span class=\"fr\"><i>7</i><i>20</i></span>", "<span class=\"fr\"><i>13</i><i>20</i></span>", "−<span class=\"fr\"><i>13</i><i>20</i></span>"], "a": "A"}, {"q": "(−<span class=\"fr\"><i>2</i><i>5</i></span>) ÷ 0.8 − 1 =", "o": ["−1.5", "0.5", "−0.5", "1.5"], "a": "A"}, {"q": "Ali ada RM120. Dia membelanjakan <span class=\"fr\"><i>1</i><i>4</i></span> daripadanya untuk membeli buku dan kemudian RM35.50 untuk makanan. Berapakah baki wangnya?", "o": ["RM54.50", "RM84.50", "RM65.50", "RM49.50"], "a": "A"}, {"q": "Seorang penyelam berada pada kedudukan −12.5 m. Dia naik 4.8 m dan kemudian turun 2.3 m. Apakah kedudukan akhirnya?", "o": ["−10 m", "−15 m", "−9.6 m", "−5.4 m"], "a": "A"}, {"q": "Harga sesyer ialah RM2.40. Harganya turun RM0.15 setiap hari selama 4 hari. Berapakah harga baharu syer itu?", "o": ["RM1.80", "RM2.25", "RM3.00", "RM1.60"], "a": "A"}, {"q": "(−3) + (−3) + (−3) + (−3) mempunyai nilai yang sama dengan", "o": ["4 × 3", "4 × (−3)", "(−3) × (−4)", "(−3) − 4"], "a": "B"}, {"q": "(−1) × (−1) × (−1) × (−1) × (−1) =", "o": ["1", "−1", "5", "−5"], "a": "B"}, {"q": "Diberi <i>p</i> = −6 dan <i>q</i> = 4, cari nilai <i>p</i> − <i>q</i> ÷ (−2).", "o": ["−4", "5", "−8", "1"], "a": "A"}], "B": [{"q": "Senaraikan semua integer negatif yang lebih besar daripada −5.", "rows": [{"l": "Jawapan (pisahkan dengan koma):", "id": "B1", "s": {"t": "set", "a": [-4.0, -3.0, -2.0, -1.0]}}]}, {"q": "Wakilkan setiap situasi dengan integer: (a) 200 m di bawah paras laut  (b) simpanan wang sebanyak RM450", "rows": [{"l": "(a)", "id": "B2a", "s": {"t": "num", "a": -200.0, "tol": 1e-09, "fr": false}}, {"l": "(b)", "id": "B2b", "s": {"t": "num", "a": 450.0, "tol": 1e-09, "fr": false}}]}, {"q": "Susun dalam tertib menurun: −12, 7, −3, 0, −15, 4", "rows": [{"l": "Jawapan (pisahkan dengan koma):", "id": "B3", "s": {"t": "olist", "a": [7.0, 4.0, 0.0, -3.0, -12.0, -15.0]}}]}, {"q": "Hitung (−15) + 23 − (−8).", "rows": [{"l": "Jawapan akhir:", "id": "B4", "s": {"t": "num", "a": 16.0, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung (−6) × 5 ÷ (−3).", "rows": [{"l": "Jawapan akhir:", "id": "B5", "s": {"t": "num", "a": 10.0, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung 48 ÷ (−6) + (−3) × (−7).", "rows": [{"l": "Jawapan akhir:", "id": "B6", "s": {"t": "num", "a": 13.0, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung −4 × [18 − (−2)] ÷ 5.", "rows": [{"l": "Jawapan akhir:", "id": "B7", "s": {"t": "num", "a": -16.0, "tol": 1e-09, "fr": false}}]}, {"q": "Gunakan Hukum Kalis Agihan untuk menghitung 15 × 98.", "rows": [{"l": "Jawapan akhir:", "id": "B8", "s": {"t": "num", "a": 1470.0, "tol": 1e-09, "fr": false}}]}, {"q": "Titik P pada satu garis nombor terletak 7 unit di sebelah kanan −10. Nyatakan integer yang diwakili oleh P.", "rows": [{"l": "Jawapan akhir:", "id": "B9", "s": {"t": "num", "a": -3.0, "tol": 1e-09, "fr": false}}]}, {"q": "Susun dalam tertib menaik: −<span class=\"fr\"><i>2</i><i>3</i></span>, <span class=\"fr\"><i>3</i><i>4</i></span>, −<span class=\"fr\"><i>5</i><i>6</i></span>, <span class=\"fr\"><i>1</i><i>2</i></span>", "rows": [{"l": "Jawapan (pisahkan dengan koma):", "id": "B10", "s": {"t": "olist", "a": [-0.8333333333333334, -0.6666666666666666, 0.5, 0.75]}}]}, {"q": "Hitung −<span class=\"fr\"><i>3</i><i>8</i></span> + <span class=\"fr\"><i>5</i><i>6</i></span>.", "rows": [{"l": "Jawapan akhir:", "id": "B11", "s": {"t": "num", "a": 0.4583333333333333, "tol": 0.006, "fr": false}}]}, {"q": "Hitung (−2<span class=\"fr\"><i>1</i><i>4</i></span>) × 1<span class=\"fr\"><i>1</i><i>3</i></span>.", "rows": [{"l": "Jawapan akhir:", "id": "B12", "s": {"t": "num", "a": -3.0, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung <span class=\"fr\"><i>4</i><i>9</i></span> ÷ (−<span class=\"fr\"><i>2</i><i>3</i></span>) − <span class=\"fr\"><i>1</i><i>3</i></span>.", "rows": [{"l": "Jawapan akhir:", "id": "B13", "s": {"t": "num", "a": -1.0, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung −5.6 + 3.85 − (−1.2).", "rows": [{"l": "Jawapan akhir:", "id": "B14", "s": {"t": "num", "a": -0.55, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung (−0.36) ÷ 0.4 × (−5).", "rows": [{"l": "Jawapan akhir:", "id": "B15", "s": {"t": "num", "a": 4.5, "tol": 1e-09, "fr": false}}]}, {"q": "Ungkapkan −2.45 sebagai pecahan dalam bentuk termudah.", "rows": [{"l": "Jawapan akhir:", "id": "B16", "s": {"t": "num", "a": -2.45, "tol": 1e-09, "fr": true}}]}, {"q": "Tulis −1<span class=\"fr\"><i>3</i><i>5</i></span> dalam bentuk <i>p</i>/<i>q</i> (pecahan tak wajar).", "rows": [{"l": "Jawapan akhir:", "id": "B17", "s": {"t": "num", "a": -1.6, "tol": 1e-09, "fr": true}}]}, {"q": "Hitung 0.6 × (−<span class=\"fr\"><i>2</i><i>3</i></span>) + 1.5.", "rows": [{"l": "Jawapan akhir:", "id": "B18", "s": {"t": "num", "a": 1.1, "tol": 1e-09, "fr": false}}]}, {"q": "Suhu di puncak sebuah gunung ialah −7°C pada waktu malam dan 12°C pada waktu siang. Cari beza suhu itu.", "rows": [{"l": "Jawapan akhir (°C):", "id": "B19", "s": {"t": "num", "a": 19.0, "tol": 1e-09, "fr": false}}]}, {"q": "Hitung (−<span class=\"fr\"><i>1</i><i>2</i></span> + 0.75) × (−8).", "rows": [{"l": "Jawapan akhir:", "id": "B20", "s": {"t": "num", "a": -2.0, "tol": 1e-09, "fr": false}}]}], "C": [{"stem": "Sebuah kapal selam berada 150 m di bawah paras laut.", "mk": 6, "parts": [{"id": "C1a", "t": "(a) Wakilkan kedudukan kapal selam itu dengan integer.", "mk": 1, "sol": "150 m di bawah paras laut → nombor negatif: <b>−150 m</b>", "rows": [{"l": "Jawapan (m):", "id": "C1a", "s": {"t": "num", "a": -150.0, "tol": 1e-09, "fr": false}}]}, {"id": "C1b", "t": "(b) Kapal selam itu naik 65 m dan kemudian menyelam 120 m. Tulis satu ungkapan dan cari kedudukan baharunya.", "mk": 3, "sol": "−150 + 65 − 120 = <b>−205 m</b> (205 m di bawah paras laut)", "rows": [{"l": "Jawapan (m):", "id": "C1b", "s": {"t": "num", "a": -205.0, "tol": 1e-09, "fr": false}}]}, {"id": "C1c", "t": "(c) Berapa meter kapal selam itu perlu naik dari kedudukan baharunya untuk berada 50 m di bawah paras laut?", "mk": 2, "sol": "−50 − (−205) = <b>155 m</b>", "rows": [{"l": "Jawapan (m):", "id": "C1c", "s": {"t": "num", "a": 155.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Suhu tengah malam di sebuah bandar selama lima hari dicatatkan seperti berikut:<br/>Isnin: −3°C,  Selasa: 2°C,  Rabu: −5°C,  Khamis: 4°C,  Jumaat: −1°C", "mk": 6, "parts": [{"id": "C2a", "t": "(a) Nyatakan suhu tertinggi dan suhu terendah.", "mk": 2, "sol": "Susun: −5 &lt; −3 &lt; −1 &lt; 2 &lt; 4<br/>Tertinggi = <b>4°C</b>, terendah = <b>−5°C</b>", "rows": [{"l": "Suhu tertinggi (°C):", "id": "C2a1", "s": {"t": "num", "a": 4.0, "tol": 1e-09, "fr": false}}, {"l": "Suhu terendah (°C):", "id": "C2a2", "s": {"t": "num", "a": -5.0, "tol": 1e-09, "fr": false}}]}, {"id": "C2b", "t": "(b) Cari beza antara suhu tertinggi dengan suhu terendah.", "mk": 2, "sol": "4 − (−5) = <b>9°C</b>", "rows": [{"l": "Jawapan (°C):", "id": "C2b", "s": {"t": "num", "a": 9.0, "tol": 1e-09, "fr": false}}]}, {"id": "C2c", "t": "(c) Hitung suhu min bagi lima hari itu.", "mk": 2, "sol": "(−3 + 2 − 5 + 4 − 1) ÷ 5 = −3 ÷ 5 = <b>−0.6°C</b>", "rows": [{"l": "Jawapan (°C):", "id": "C2c", "s": {"t": "num", "a": -0.6, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Dalam satu kuiz 20 soalan, 3 markah diberi bagi setiap jawapan betul, 1 markah ditolak bagi setiap jawapan salah dan 0 markah bagi soalan yang tidak dijawab.", "mk": 6, "parts": [{"id": "C3a", "t": "(a) Aina menjawab 12 soalan dengan betul, 5 salah dan 3 tidak dijawab. Hitung markahnya.", "mk": 2, "sol": "12 × 3 + 5 × (−1) + 3 × 0 = 36 − 5 = <b>31</b>", "rows": [{"l": "Jawapan:", "id": "C3a", "s": {"t": "num", "a": 31.0, "tol": 1e-09, "fr": false}}]}, {"id": "C3b", "t": "(b) Ben menjawab kesemua 20 soalan dan memperoleh 40 markah. Berapakah bilangan soalan yang dijawab dengan betul?", "mk": 3, "sol": "Cuba 15 betul, 5 salah: 15 × 3 + 5 × (−1) = 45 − 5 = 40. <b>15 soalan betul</b>", "rows": [{"l": "Jawapan:", "id": "C3b", "s": {"t": "num", "a": 15.0, "tol": 1e-09, "fr": false}}]}, {"id": "C3c", "t": "(c) Berapakah markah terendah yang mungkin diperoleh dalam kuiz ini?", "mk": 1, "sol": "Semua 20 salah: 20 × (−1) = <b>−20</b>", "rows": [{"l": "Jawapan:", "id": "C3c", "s": {"t": "num", "a": -20.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Hitung setiap yang berikut. Tunjukkan jalan kerja.", "mk": 6, "parts": [{"id": "C4a", "t": "(a) (−<span class=\"fr\"><i>3</i><i>4</i></span> + <span class=\"fr\"><i>2</i><i>3</i></span>) ÷ (−<span class=\"fr\"><i>1</i><i>6</i></span>)", "mk": 2, "sol": "(−<span class=\"fr\"><i>9</i><i>12</i></span> + <span class=\"fr\"><i>8</i><i>12</i></span>) ÷ (−<span class=\"fr\"><i>1</i><i>6</i></span>) = −<span class=\"fr\"><i>1</i><i>12</i></span> × (−6) = <b><span class=\"fr\"><i>1</i><i>2</i></span></b>", "rows": [{"l": "Jawapan akhir:", "id": "C4a", "s": {"t": "num", "a": 0.5, "tol": 1e-09, "fr": false}}]}, {"id": "C4b", "t": "(b) 2<span class=\"fr\"><i>1</i><i>2</i></span> − <span class=\"fr\"><i>3</i><i>5</i></span> × (−1<span class=\"fr\"><i>2</i><i>3</i></span>)", "mk": 2, "sol": "<span class=\"fr\"><i>5</i><i>2</i></span> − [<span class=\"fr\"><i>3</i><i>5</i></span> × (−<span class=\"fr\"><i>5</i><i>3</i></span>)] = <span class=\"fr\"><i>5</i><i>2</i></span> − (−1) = <b>3<span class=\"fr\"><i>1</i><i>2</i></span></b>", "rows": [{"l": "Jawapan akhir:", "id": "C4b", "s": {"t": "num", "a": 3.5, "tol": 1e-09, "fr": false}}]}, {"id": "C4c", "t": "(c) −1.8 ÷ 0.3 + 2.5 × (−1.2)", "mk": 2, "sol": "−6 + (−3) = <b>−9</b>", "rows": [{"l": "Jawapan akhir:", "id": "C4c", "s": {"t": "num", "a": -9.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Puan Siti mempunyai 2<span class=\"fr\"><i>1</i><i>4</i></span> kg tepung.", "mk": 6, "parts": [{"id": "C5a", "t": "(a) Dia menggunakan <span class=\"fr\"><i>5</i><i>6</i></span> kg tepung untuk membuat kek dan <span class=\"fr\"><i>3</i><i>4</i></span> kg untuk membuat roti. Berapakah baki tepungnya?", "mk": 3, "sol": "<span class=\"fr\"><i>9</i><i>4</i></span> − <span class=\"fr\"><i>5</i><i>6</i></span> − <span class=\"fr\"><i>3</i><i>4</i></span> = <span class=\"fr\"><i>27</i><i>12</i></span> − <span class=\"fr\"><i>10</i><i>12</i></span> − <span class=\"fr\"><i>9</i><i>12</i></span> = <b><span class=\"fr\"><i>2</i><i>3</i></span> kg</b>", "rows": [{"l": "Jawapan (kg):", "id": "C5a", "s": {"t": "num", "a": 0.6666666666666666, "tol": 0.006, "fr": false}}]}, {"id": "C5b", "t": "(b) Dia membeli 1.5 kg tepung lagi dan membahagikan semua tepung itu sama banyak ke dalam 4 bekas. Cari jisim tepung dalam setiap bekas.", "mk": 3, "sol": "(<span class=\"fr\"><i>2</i><i>3</i></span> + <span class=\"fr\"><i>3</i><i>2</i></span>) ÷ 4 = <span class=\"fr\"><i>13</i><i>6</i></span> × <span class=\"fr\"><i>1</i><i>4</i></span> = <b><span class=\"fr\"><i>13</i><i>24</i></span> kg</b>", "rows": [{"l": "Jawapan (kg):", "id": "C5b", "s": {"t": "num", "a": 0.5416666666666666, "tol": 0.006, "fr": false}}]}]}, {"stem": "Harga satu unit syer ialah RM3.50 pada akhir hari Isnin. Perubahan harga syer itu pada hari-hari berikutnya:<br/>Selasa: −RM0.25,  Rabu: +RM0.40,  Khamis: −RM0.65,  Jumaat: +RM0.15", "mk": 6, "parts": [{"id": "C6a", "t": "(a) Cari harga syer itu pada akhir hari Jumaat.", "mk": 2, "sol": "3.50 − 0.25 + 0.40 − 0.65 + 0.15 = <b>RM3.15</b>", "rows": [{"l": "Jawapan (RM):", "id": "C6a", "s": {"t": "num", "a": 3.15, "tol": 1e-09, "fr": false}}]}, {"id": "C6b", "t": "(b) Pada hari manakah harga penutup syer itu paling rendah? Nyatakan harganya.", "mk": 2, "sol": "Isnin 3.50, Selasa 3.25, Rabu 3.65, Khamis 3.00, Jumaat 3.15 → <b>Khamis, RM3.00</b>", "rows": [{"l": "Hari:", "id": "C6b1", "s": {"t": "kw", "a": ["khamis"]}}, {"l": "Harga (RM):", "id": "C6b2", "s": {"t": "num", "a": 3.0, "tol": 1e-09, "fr": false}}]}, {"id": "C6c", "t": "(c) Encik Ahmad membeli 1 000 unit syer itu pada hari Isnin dengan harga RM3.50 seunit. Adakah dia untung atau rugi pada akhir hari Jumaat? Berapa?", "mk": 2, "sol": "(3.15 − 3.50) × 1 000 = −350 → <b>rugi RM350</b>", "rows": [{"l": "Untung / Rugi:", "id": "C6c1", "s": {"t": "kw", "a": ["rugi"]}}, {"l": "Amaun (RM):", "id": "C6c2", "s": {"t": "num", "a": 350.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Hukum operasi aritmetik.", "mk": 6, "parts": [{"id": "C7a", "t": "(a) Isi tempat kosong dan namakan hukum yang digunakan:  (−8) × 7 = 7 × ____", "mk": 2, "sol": "(−8) × 7 = 7 × (<b>−8</b>) = −56. Tertib nombor ditukar tetapi hasilnya sama → <b>Hukum Kalis Tukar Tertib</b>", "rows": [{"l": "Nilai tempat kosong:", "id": "C7a1", "s": {"t": "num", "a": -8.0, "tol": 1e-09, "fr": false}}, {"l": "Nama hukum:", "id": "C7a2", "s": {"t": "kw", "a": ["tukartertib"]}}]}, {"id": "C7b", "t": "(b) Hitung dengan cara yang cekap: (−25) × 13 × 4", "mk": 1, "sol": "(−25 × 4) × 13 = −100 × 13 = <b>−1 300</b>", "rows": [{"l": "Jawapan akhir:", "id": "C7b", "s": {"t": "num", "a": -1300.0, "tol": 1e-09, "fr": false}}]}, {"id": "C7c", "t": "(c) Hitung dengan cara yang cekap: 37 × (−6) + 37 × (−4)", "mk": 2, "sol": "37 × [(−6) + (−4)] = 37 × (−10) = <b>−370</b>", "rows": [{"l": "Jawapan akhir:", "id": "C7c", "s": {"t": "num", "a": -370.0, "tol": 1e-09, "fr": false}}]}, {"id": "C7d", "t": "(d) Hitung dengan cara yang cekap: (−125) + 68 + 125", "mk": 1, "sol": "[(−125) + 125] + 68 = 0 + 68 = <b>68</b>", "rows": [{"l": "Jawapan akhir:", "id": "C7d", "s": {"t": "num", "a": 68.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Diberi nombor-nombor berikut:  −1.25,  0.7,  −<span class=\"fr\"><i>3</i><i>5</i></span>,  2<span class=\"fr\"><i>1</i><i>8</i></span>", "mk": 6, "parts": [{"id": "C8a", "t": "(a) Tulis −1.25, 0.7 dan 2<span class=\"fr\"><i>1</i><i>8</i></span> dalam bentuk <i>p</i>/<i>q</i>.", "mk": 2, "sol": "−1.25 = −<span class=\"fr\"><i>125</i><i>100</i></span> = <b>−<span class=\"fr\"><i>5</i><i>4</i></span></b>;  0.7 = <b><span class=\"fr\"><i>7</i><i>10</i></span></b>;  2<span class=\"fr\"><i>1</i><i>8</i></span> = (2×8 + 1)/8 = <b><span class=\"fr\"><i>17</i><i>8</i></span></b>", "rows": [{"l": "−1.25 =", "id": "C8a1", "s": {"t": "num", "a": -1.25, "tol": 1e-09, "fr": true}}, {"l": "0.7 =", "id": "C8a2", "s": {"t": "num", "a": 0.7, "tol": 1e-09, "fr": true}}, {"l": "2 1/8 =", "id": "C8a3", "s": {"t": "num", "a": 2.125, "tol": 1e-09, "fr": true}}]}, {"id": "C8b", "t": "(b) Susun keempat-empat nombor itu dalam tertib menurun.", "mk": 2, "sol": "Tukar kepada perpuluhan: 2<span class=\"fr\"><i>1</i><i>8</i></span> = 2.125, 0.7, −<span class=\"fr\"><i>3</i><i>5</i></span> = −0.6, −1.25<br/>Tertib menurun: <b>2<span class=\"fr\"><i>1</i><i>8</i></span>, 0.7, −<span class=\"fr\"><i>3</i><i>5</i></span>, −1.25</b>", "rows": [{"l": "Jawapan (pisahkan dengan koma):", "id": "C8b", "s": {"t": "olist", "a": [2.125, 0.7, -0.6, -1.25]}}]}, {"id": "C8c", "t": "(c) Cari hasil tambah nombor terbesar dengan nombor terkecil.", "mk": 2, "sol": "2.125 + (−1.25) = <b>0.875 = <span class=\"fr\"><i>7</i><i>8</i></span></b>", "rows": [{"l": "Jawapan akhir:", "id": "C8c", "s": {"t": "num", "a": 0.875, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Paras air sebuah kolam diukur berdasarkan satu penanda pada 0 cm. Pada Hari 1, paras air turun 12.5 cm; pada Hari 2, paras air naik 4.8 cm; dan pada Hari 3, paras air turun <span class=\"fr\"><i>1</i><i>4</i></span> daripada 30 cm.", "mk": 6, "parts": [{"id": "C9a", "t": "(a) Cari paras air pada akhir Hari 3.", "mk": 3, "sol": "<span class=\"fr\"><i>1</i><i>4</i></span> × 30 = 7.5;  −12.5 + 4.8 − 7.5 = <b>−15.2 cm</b>", "rows": [{"l": "Jawapan (cm):", "id": "C9a", "s": {"t": "num", "a": -15.2, "tol": 1e-09, "fr": false}}]}, {"id": "C9b", "t": "(b) Berapa sentimeter paras air perlu naik supaya berada 2 cm di atas penanda?", "mk": 3, "sol": "2 − (−15.2) = <b>17.2 cm</b>", "rows": [{"l": "Jawapan (cm):", "id": "C9b", "s": {"t": "num", "a": 17.2, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Sebuah bangunan mempunyai 20 tingkat di atas tanah dan 5 aras bawah tanah (B1 hingga B5, ditulis sebagai −1 hingga −5). Tingkat bawah ialah aras 0.", "mk": 6, "parts": [{"id": "C10a", "t": "(a) Kumar masuk ke dalam lif di aras 12 dan turun 15 aras. Di aras manakah dia berada?", "mk": 2, "sol": "12 − 15 = −3 → <b>B3</b>", "rows": [{"l": "Jawapan (aras):", "id": "C10a", "s": {"t": "ex", "a": ["b3", "-3"]}}]}, {"id": "C10b", "t": "(b) Dari situ, dia naik 9 aras dan kemudian turun 4 aras. Cari aras akhirnya.", "mk": 2, "sol": "−3 + 9 − 4 = <b>aras 2</b>", "rows": [{"l": "Jawapan (aras):", "id": "C10b", "s": {"t": "num", "a": 2.0, "tol": 1e-09, "fr": false}}]}, {"id": "C10c", "t": "(c) Tinggi setiap aras ialah 3.5 m. Cari jarak tegak antara aras 12 dengan aras B3.", "mk": 2, "sol": "12 − (−3) = 15 aras;  15 × 3.5 = <b>52.5 m</b>", "rows": [{"l": "Jawapan (m):", "id": "C10c", "s": {"t": "num", "a": 52.5, "tol": 1e-09, "fr": false}}]}]}], "D": [{"stem": "Encik Rahman mempunyai RM2 400. Dia membelanjakan <span class=\"fr\"><i>3</i><i>8</i></span> daripada wangnya untuk sewa rumah. Kemudian, dia membelanjakan 0.25 daripada baki wangnya untuk makanan dan RM450 untuk membayar bil.", "mk": 6, "parts": [{"id": "D1a", "t": "(a) Hitung baki wang Encik Rahman.", "mk": 3, "sol": "Sewa = <span class=\"fr\"><i>3</i><i>8</i></span> × 2 400 = 900;  baki = 2 400 − 900 = 1 500<br/>Makanan = 0.25 × 1 500 = 375;  baki = 1 500 − 375 = 1 125<br/>Selepas bayar bil: 1 125 − 450 = <b>RM675</b>", "rows": [{"l": "Jawapan (RM):", "id": "D1a", "s": {"t": "num", "a": 675.0, "tol": 1e-09, "fr": false}}]}, {"id": "D1b", "t": "(b) Dia mahu membeli sebuah telefon berharga RM899 menggunakan baki wangnya dan wang simpanan sebanyak RM180. Adakah wangnya cukup? Jika tidak, berapakah kekurangannya?", "mk": 3, "sol": "Jumlah wang = 675 + 180 = 855<br/>855 &lt; 899 → <b>tidak cukup</b>;  kekurangan = 899 − 855 = <b>RM44</b>", "rows": [{"l": "Cukup / Tidak cukup:", "id": "D1b1", "s": {"t": "kw", "a": ["tidak"]}}, {"l": "Kekurangan (RM):", "id": "D1b2", "s": {"t": "num", "a": 44.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Suhu di dalam sebuah peti sejuk beku ialah −18°C. Apabila bekalan elektrik terputus, suhunya naik 2.5°C setiap jam.", "mk": 6, "parts": [{"id": "D2a", "t": "(a) Berapakah suhu peti sejuk beku itu selepas 4 jam?", "mk": 2, "sol": "Kenaikan = 4 × 2.5 = 10°C<br/>−18 + 10 = <b>−8°C</b>", "rows": [{"l": "Jawapan (°C):", "id": "D2a", "s": {"t": "num", "a": -8.0, "tol": 1e-09, "fr": false}}]}, {"id": "D2b", "t": "(b) Makanan beku akan mula rosak apabila suhu mencapai −3°C. Selepas berapa jam makanan itu mula rosak?", "mk": 2, "sol": "Kenaikan suhu yang diperlukan = −3 − (−18) = 15°C<br/>15 ÷ 2.5 = <b>6 jam</b>", "rows": [{"l": "Jawapan (jam):", "id": "D2b", "s": {"t": "num", "a": 6.0, "tol": 1e-09, "fr": false}}]}, {"id": "D2c", "t": "(c) Bekalan elektrik pulih selepas 5 jam. Selepas itu, suhu turun 5°C setiap jam. Berapa jamkah masa yang diperlukan untuk suhu kembali kepada −18°C?", "mk": 2, "sol": "Suhu selepas 5 jam = −18 + 5 × 2.5 = −5.5°C<br/>Penurunan yang diperlukan = −5.5 − (−18) = 12.5°C<br/>12.5 ÷ 5 = <b>2.5 jam</b>", "rows": [{"l": "Jawapan (jam):", "id": "D2c", "s": {"t": "num", "a": 2.5, "tol": 1e-09, "fr": false}}]}]}, {"stem": "<i>p</i> dan <i>q</i> ialah dua nombor nisbah dengan keadaan <i>p</i> + <i>q</i> = −<span class=\"fr\"><i>1</i><i>4</i></span> dan <i>p</i> − <i>q</i> = <span class=\"fr\"><i>5</i><i>4</i></span>. <i>(Petunjuk: tambahkan kedua-dua persamaan.)</i>", "mk": 6, "parts": [{"id": "D3a", "t": "(a) Cari nilai <i>p</i> dan nilai <i>q</i>.", "mk": 2, "sol": "(<i>p</i> + <i>q</i>) + (<i>p</i> − <i>q</i>) = −<span class=\"fr\"><i>1</i><i>4</i></span> + <span class=\"fr\"><i>5</i><i>4</i></span><br/>2<i>p</i> = <span class=\"fr\"><i>4</i><i>4</i></span> = 1, maka <i>p</i> = <b><span class=\"fr\"><i>1</i><i>2</i></span></b><br/><i>q</i> = −<span class=\"fr\"><i>1</i><i>4</i></span> − <i>p</i> = −<span class=\"fr\"><i>1</i><i>4</i></span> − <span class=\"fr\"><i>2</i><i>4</i></span> = <b>−<span class=\"fr\"><i>3</i><i>4</i></span></b>", "rows": [{"l": "p =", "id": "D3a1", "s": {"t": "num", "a": 0.5, "tol": 1e-09, "fr": false}}, {"l": "q =", "id": "D3a2", "s": {"t": "num", "a": -0.75, "tol": 1e-09, "fr": false}}]}, {"id": "D3b", "t": "(b) Hitung <i>p</i> × <i>q</i>.", "mk": 2, "sol": "<span class=\"fr\"><i>1</i><i>2</i></span> × (−<span class=\"fr\"><i>3</i><i>4</i></span>) = <b>−<span class=\"fr\"><i>3</i><i>8</i></span></b>", "rows": [{"l": "Jawapan akhir:", "id": "D3b", "s": {"t": "num", "a": -0.375, "tol": 1e-09, "fr": false}}]}, {"id": "D3c", "t": "(c) Hitung <i>p</i> ÷ <i>q</i>.", "mk": 2, "sol": "<span class=\"fr\"><i>1</i><i>2</i></span> ÷ (−<span class=\"fr\"><i>3</i><i>4</i></span>) = <span class=\"fr\"><i>1</i><i>2</i></span> × (−<span class=\"fr\"><i>4</i><i>3</i></span>) = −<span class=\"fr\"><i>4</i><i>6</i></span> = <b>−<span class=\"fr\"><i>2</i><i>3</i></span></b>", "rows": [{"l": "Jawapan akhir:", "id": "D3c", "s": {"t": "num", "a": -0.6666666666666666, "tol": 0.006, "fr": false}}]}]}, {"stem": "Dalam satu pertandingan kuiz, setiap jawapan betul diberi +5 markah dan setiap jawapan salah diberi −3 markah. Setiap pasukan mesti menjawab kesemua 16 soalan.", "mk": 6, "parts": [{"id": "D4a", "t": "(a) Pasukan Arif memperoleh 32 markah. Berapakah bilangan soalan yang dijawab dengan betul oleh Pasukan Arif?", "mk": 3, "sol": "Jika semua 16 betul: 16 × 5 = 80 markah.<br/>Setiap jawapan salah mengurangkan 5 + 3 = 8 markah.<br/>(80 − 32) ÷ 8 = 6 salah, maka 16 − 6 = <b>10 betul</b><br/>Semak: 10 × 5 + 6 × (−3) = 50 − 18 = 32 (sah)", "rows": [{"l": "Jawapan:", "id": "D4a", "s": {"t": "num", "a": 10.0, "tol": 1e-09, "fr": false}}]}, {"id": "D4b", "t": "(b) Markah Pasukan Bijak ialah satu nombor negatif. Berapakah bilangan maksimum soalan yang mungkin dijawab dengan betul oleh Pasukan Bijak?", "mk": 3, "sol": "6 betul: 6 × 5 + 10 × (−3) = 30 − 30 = 0 (bukan negatif)<br/>5 betul: 5 × 5 + 11 × (−3) = 25 − 33 = −8 (negatif)<br/>Maka bilangan maksimum = <b>5</b>", "rows": [{"l": "Jawapan:", "id": "D4b", "s": {"t": "num", "a": 5.0, "tol": 1e-09, "fr": false}}]}]}, {"stem": "Aiman mendakwa bahawa −<span class=\"fr\"><i>2</i><i>3</i></span> lebih besar daripada −0.6.", "mk": 6, "parts": [{"id": "D5a", "t": "(a) Adakah dakwaan Aiman benar? Taip <b>Benar</b> atau <b>Tidak benar</b>.", "mk": 2, "sol": "−<span class=\"fr\"><i>2</i><i>3</i></span> = −0.666…  dan  −0.666… &lt; −0.6<br/>Maka −<span class=\"fr\"><i>2</i><i>3</i></span> lebih kecil daripada −0.6. Dakwaan Aiman <b>tidak benar</b>.", "rows": [{"l": "Jawapan:", "id": "D5a", "s": {"t": "kw", "a": ["tidak"]}}]}, {"id": "D5b", "t": "(b) Nyatakan <b>satu</b> nombor nisbah yang terletak di antara −<span class=\"fr\"><i>2</i><i>3</i></span> dengan −0.6.", "mk": 2, "sol": "Sebarang nombor di antara −0.666… dengan −0.6, contohnya <b>−0.62</b>, −0.65 atau −<span class=\"fr\"><i>5</i><i>8</i></span> (= −0.625).", "rows": [{"l": "Jawapan:", "id": "D5b", "s": {"t": "range", "lo": -0.6666666666666666, "hi": -0.6}}]}, {"id": "D5c", "t": "(c) Hitung nilai min bagi −<span class=\"fr\"><i>2</i><i>3</i></span> dan −0.6. Beri jawapan dalam bentuk pecahan.", "mk": 2, "sol": "−0.6 = −<span class=\"fr\"><i>3</i><i>5</i></span><br/>(−<span class=\"fr\"><i>2</i><i>3</i></span> + (−<span class=\"fr\"><i>3</i><i>5</i></span>)) ÷ 2 = (−<span class=\"fr\"><i>10</i><i>15</i></span> − <span class=\"fr\"><i>9</i><i>15</i></span>) ÷ 2 = −<span class=\"fr\"><i>19</i><i>15</i></span> × <span class=\"fr\"><i>1</i><i>2</i></span> = <b>−<span class=\"fr\"><i>19</i><i>30</i></span></b>", "rows": [{"l": "Jawapan akhir:", "id": "D5c", "s": {"t": "num", "a": -0.6333333333333333, "tol": 0.006, "fr": false}}]}]}]};
+const SECS = {A:"Objektif",B:"Soalan pendek",C:"Soalan panjang",D:"KBAT"};
+const KEYS = "nn-t1-bab1-v1";
+let st = {ans:{},ok:{},bad:{},sol:{},att:{A:0,B:0,C:0,D:0},nama:"",kelas:""};
+try{const s=JSON.parse(localStorage.getItem(KEYS)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEYS,JSON.stringify(st))}catch(e){}};
+
+/* ---------- answer checking ---------- */
+const VULG={"½":" 1/2","⅓":" 1/3","⅔":" 2/3","¼":" 1/4","¾":" 3/4","⅕":" 1/5","⅖":" 2/5","⅗":" 3/5","⅘":" 4/5","⅙":" 1/6","⅚":" 5/6","⅛":" 1/8","⅜":" 3/8","⅝":" 5/8","⅞":" 7/8"};
+const nrm=s=>String(s).replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g,c=>VULG[c]).replace(/[−–—‒]/g,"-").replace(/[⁄∕÷]/g,"/").toLowerCase();
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+function num(s,needFrac){
+  s=nrm(s).replace(/(\d),(\d{3})(?!\d)/g,"$1$2").replace(/[^0-9\-+.\/ ]/g," ").replace(/\s+/g," ").trim()
+   .replace(/^\+\s*/,"").replace(/^-\s+/,"-").replace(/\s*\/\s*/g,"/");
+  let m=s.match(/^(-?)(\d+) (\d+)\/(\d+)$/);
+  if(m){const w=+m[2],n=+m[3],d=+m[4];if(!d||n>=d)return null;if(needFrac&&gcd(n,d)!==1)return null;const v=w+n/d;return m[1]?-v:v}
+  m=s.match(/^(-?\d+)\/(-?\d+)$/);
+  if(m){const n=+m[1],d=+m[2];if(!d)return null;if(needFrac&&gcd(n,d)!==1)return null;return n/d}
+  if(needFrac)return null;
+  s=s.replace(/ /g,"");return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):null;
+}
+function list(v){const xs=[];for(const p of nrm(v).split(/[,;]/)){if(!p.trim())continue;const x=num(p,false);if(x===null)return null;xs.push(x)}return xs}
+const same=(xs,ks)=>xs&&xs.length===ks.length&&ks.every((k,i)=>Math.abs(xs[i]-k)<=0.006);
+function right(sp,v){
+  if(sp.t==="num"){const x=num(v,sp.fr);return x!==null&&Math.abs(x-sp.a)<=sp.tol}
+  if(sp.t==="range"){const x=num(v,false);return x!==null&&x>sp.lo+1e-9&&x<sp.hi-1e-9}
+  if(sp.t==="olist")return same(list(v),sp.a);
+  if(sp.t==="set"){const xs=list(v);return !!xs&&same(xs.slice().sort((a,b)=>a-b),sp.a.slice().sort((a,b)=>a-b))}
+  if(sp.t==="kw"){const s=nrm(v).replace(/[^a-z0-9]/g,"");return sp.a.some(k=>s.includes(k))}
+  if(sp.t==="ex"){const s=nrm(v).replace(/aras|tingkat|level/g,"").replace(/[^a-z0-9\-]/g,"");return sp.a.includes(s)}
+  return false;
+}
+
+/* ---------- rendering ---------- */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+function status(id){
+  if(st.ok[id])return '<span class="st ok">✓ Betul</span>';
+  if(st.bad[id])return '<span class="st bad">✗ Salah – cuba lagi</span>';
+  if(st.bad[id]===0)return '<span class="st empty">Belum dijawab</span>';
+  return '<span class="st"></span>';
+}
+function cls(id){return st.ok[id]?"ok":st.bad[id]?"bad":""}
+function rowsHTML(rows){
+  return rows.map(r=>`<div class="row ${cls(r.id)}"><label for="i_${r.id}">${esc(r.l)}</label>
+  <input id="i_${r.id}" data-id="${r.id}" value="${esc(st.ans[r.id])}" ${st.ok[r.id]?"readonly":""}
+   autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Tulis jawapan">
+  ${status(r.id)}</div>`).join("");
+}
+const padBtn=k=>`<div class="tools"><button class="tb" data-pad="${k}">${IC} Papan conteng</button></div><div class="padslot" id="pad_${k}"></div>`;
+function render(sec){
+  const m=document.getElementById("main");
+  if(sec==="R"){m.innerHTML=resultHTML();document.getElementById("bar").style.display="none";bindRes();return}
+  document.getElementById("bar").style.display="";
+  let h=`<div class="intro"><b>Bahagian ${sec} · ${SECS[sec]}.</b> `;
+  if(sec==="A")h+="Ketik jawapan pilihan anda, kemudian tekan <b>Semak Jawapan</b> di bawah. Jawapan salah akan dipadam — buat semula sehingga semua betul.";
+  else h+="Tulis jawapan dalam kotak jingga — dengan Apple Pencil (iPad akan tukar tulisan kepada teks) atau papan kekunci. Negatif: <b>-12</b> · pecahan: <b>3/4</b> · nombor bercampur: <b>2 1/4</b> · senarai: <b>-3, 0, 5</b>. Unit tidak perlu ditulis. Guna <b>Papan conteng</b> untuk jalan kerja."+(sec!=="B"?" Jika salah, <b>jalan kerja contoh</b> akan dipaparkan.":"");
+  h+="</div>";
+  if(sec==="A")h+=D.A.map((x,i)=>{const id="A"+(i+1);return `<div class="q ${cls(id)}"><h3><span class="n">${i+1}.</span><span>${x.q}</span></h3>
+    <div class="opts ${st.ok[id]?"locked":""}">${x.o.map((o,k)=>{const L="ABCD"[k];return `<button class="opt ${st.ans[id]===L?"sel":""}" data-q="${id}" data-v="${L}"><b>${L}</b><span>${o}</span></button>`}).join("")}</div>
+    <div style="margin-top:6px">${status(id)}</div></div>`}).join("");
+  else if(sec==="B")h+=D.B.map((x,i)=>`<div class="q"><h3><span class="n">${i+1}.</span><span>${x.q} <span class="mk">[2 markah]</span></span></h3>${rowsHTML(x.rows)}${padBtn("B"+(i+1))}</div>`).join("");
+  else h+=D[sec].map((x,i)=>`<div class="q"><h3><span class="n">${i+1}.</span><span>${x.stem} <span class="mk">[${x.mk} markah]</span></span></h3>
+    ${x.parts.map(p=>`<div class="part"><p>${p.t} <span class="mk">[${p.mk}]</span></p>${rowsHTML(p.rows)}
+     ${st.sol[p.id]?`<div class="sol"><strong>Jalan kerja contoh</strong>${p.sol}</div>`:""}${padBtn(p.id)}</div>`).join("")}</div>`).join("");
+  m.innerHTML=h;meter(sec);
+}
+function items(sec){
+  if(sec==="A")return D.A.map((x,i)=>({id:"A"+(i+1),a:x.a}));
+  if(sec==="B")return D.B.flatMap(x=>x.rows.map(r=>({id:r.id,s:r.s})));
+  return D[sec].flatMap(x=>x.parts.flatMap(p=>p.rows.map(r=>({id:r.id,s:r.s,p:p.id}))));
+}
+function meter(sec){
+  const it=items(sec),ok=it.filter(x=>st.ok[x.id]).length;
+  document.getElementById("skor").textContent=ok+" / "+it.length;
+  document.getElementById("trk").style.width=(100*ok/it.length)+"%";
+  document.getElementById("cub").textContent=st.att[sec]||0;
+  tabs();
+}
+function tabs(){
+  const cur=view();
+  document.getElementById("tabs").innerHTML=["A","B","C","D"].map(s=>{const it=items(s),ok=it.filter(x=>st.ok[x.id]).length;
+    return `<a href="#bahagian-${s.toLowerCase()}" class="${cur===s?"on":""}">${s} · ${SECS[s]} <small>${ok}/${it.length}</small></a>`}).join("")
+    +`<a href="#keputusan" class="${cur==="R"?"on":""}">Keputusan</a>`;
+}
+
+/* ---------- checking a section ---------- */
+function semak(){
+  const sec=view();let ok=0,bad=0,kosong=0;const it=items(sec);
+  for(const x of it){
+    if(st.ok[x.id]){ok++;continue}
+    const v=(st.ans[x.id]||"").trim();
+    if(!v){kosong++;st.bad[x.id]=0;continue}
+    const good=sec==="A"?v===x.a:right(x.s,v);
+    if(good){ok++;st.ok[x.id]=true;delete st.bad[x.id]}
+    else{bad++;st.bad[x.id]=true;delete st.ans[x.id];if(x.p)st.sol[x.p]=true}
+  }
+  st.att[sec]=(st.att[sec]||0)+1;save();render(sec);
+  let t,b;
+  if(ok===it.length){t="Tahniah!";b=`<p>Semua ${it.length} jawapan dalam Bahagian ${sec} betul.</p><p>Bilangan cubaan: <b>${st.att[sec]}</b></p>`}
+  else{t=`${ok} / ${it.length} betul`;b="";
+    if(bad)b+=`<p><b style="color:var(--red)">${bad} jawapan salah</b> telah dipadam. Sila buat semula soalan bertanda merah dan tekan Semak lagi.</p>`;
+    if(bad&&sec>="C")b+=`<p>Baca <b>jalan kerja contoh</b> (kotak biru) di bawah soalan yang salah dahulu.</p>`;
+    if(kosong)b+=`<p>${kosong} soalan belum dijawab.</p>`}
+  dlg(t,b,()=>{const e=document.querySelector(".bad, .st.empty");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})});
+}
+function dlg(t,b,after){
+  const d=document.getElementById("dlg");document.getElementById("dt").textContent=t;document.getElementById("db").innerHTML=b;
+  document.getElementById("dok").onclick=()=>{d.close();after&&after()};
+  if(d.showModal)d.showModal();else d.setAttribute("open","");
+}
+
+/* ---------- results ---------- */
+function marks(){
+  const r={};
+  r.A=D.A.filter((x,i)=>st.ok["A"+(i+1)]).length;
+  r.B=D.B.filter(x=>x.rows.every(w=>st.ok[w.id])).length*2;
+  for(const s of["C","D"])r[s]=D[s].reduce((a,x)=>a+x.parts.reduce((b,p)=>b+(p.rows.every(w=>st.ok[w.id])?p.mk:0),0),0);
+  return r;
+}
+const FULL={A:50,B:40,C:60,D:30};
+function summary(){
+  const r=marks(),tot=Object.values(r).reduce((a,b)=>a+b,0);
+  return `Nama: ${st.nama||"-"}\nKelas: ${st.kelas||"-"}\nMatematik T1 Bab 1: Nombor Nisbah\n`+
+   ["A","B","C","D"].map(s=>`Bahagian ${s} (${SECS[s]}): ${r[s]}/${FULL[s]} markah, ${st.att[s]||0} cubaan`).join("\n")+`\nJumlah: ${tot}/180`;
+}
+function resultHTML(){
+  const r=marks(),tot=Object.values(r).reduce((a,b)=>a+b,0);
+  return `<div class="res"><div class="intro"><b>Keputusan anda.</b> Markah dikira daripada jawapan yang betul. Tekan <b>Salin keputusan</b> dan tampal dalam WhatsApp atau Google Classroom untuk dihantar kepada guru.</div>
+  <table><thead><tr><th>Bahagian</th><th class="n">Markah</th><th class="n">Cubaan</th></tr></thead><tbody>
+  ${["A","B","C","D"].map(s=>`<tr><td>${s} · ${SECS[s]}</td><td class="n">${r[s]} / ${FULL[s]}</td><td class="n">${st.att[s]||0}</td></tr>`).join("")}
+  </tbody><tfoot><tr><td>Jumlah</td><td class="n">${tot} / 180</td><td class="n">${Math.round(tot/1.8)}%</td></tr></tfoot></table>
+  <p><pre id="sum">${esc(summary())}</pre></p>
+  <div class="tools"><button class="tb" id="copy">Salin keputusan</button><button class="tb" id="reset" style="color:var(--red)">Mula semula (padam semua)</button></div></div>`;
+}
+function bindRes(){
+  document.getElementById("copy").onclick=async e=>{try{await navigator.clipboard.writeText(summary());e.target.textContent="Disalin ✓"}catch(x){const r=document.createRange();r.selectNodeContents(document.getElementById("sum"));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Teks dipilih — salin secara manual"}};
+  document.getElementById("reset").onclick=()=>{
+    dlg("Mula semula?",'<p>Semua jawapan dan markah akan dipadam. Nama dikekalkan.</p><p><button class="tb" id="yes" style="color:var(--red)">Ya, padam semua</button></p>');
+    document.getElementById("yes").onclick=()=>{st={ans:{},ok:{},bad:{},sol:{},att:{A:0,B:0,C:0,D:0},nama:st.nama,kelas:st.kelas};save();document.getElementById("dlg").close();location.hash="#bahagian-a";route()};
+  };
+}
+
+/* ---------- pencil pad ---------- */
+const pads={};
+function openPad(k,slot){
+  if(pads[k]){slot.innerHTML="";delete pads[k];return}
+  slot.innerHTML=`<div class="pad"><canvas></canvas><div class="padbar"><button class="tb on" data-m="pen">Pensel</button><button class="tb" data-m="er">Pemadam</button><button class="tb" data-m="clr">Kosongkan</button><span>Conteng di sini (tidak disemak)</span></div></div>`;
+  const c=slot.querySelector("canvas"),x=c.getContext("2d"),dpr=devicePixelRatio||1;
+  c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;x.scale(dpr,dpr);x.lineCap=x.lineJoin="round";
+  const P={mode:"pen",down:false,pen:false,last:null};pads[k]=P;
+  const ink=()=>getComputedStyle(document.body).color;
+  c.addEventListener("pointerdown",e=>{if(e.pointerType==="pen")P.pen=true;if(P.pen&&e.pointerType==="touch")return;
+    P.down=true;c.setPointerCapture(e.pointerId);const r=c.getBoundingClientRect();P.last=[e.clientX-r.left,e.clientY-r.top];e.preventDefault()});
+  c.addEventListener("pointermove",e=>{if(!P.down)return;const r=c.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];
+    x.globalCompositeOperation=P.mode==="er"?"destination-out":"source-over";x.strokeStyle=ink();
+    x.lineWidth=P.mode==="er"?22:1.2+2.6*(e.pressure||.5);x.beginPath();x.moveTo(...P.last);x.lineTo(...p);x.stroke();P.last=p});
+  const up=()=>{P.down=false};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  slot.querySelector(".padbar").addEventListener("click",e=>{const m=e.target.closest("[data-m]")?.dataset.m;if(!m)return;
+    if(m==="clr"){x.clearRect(0,0,c.width,c.height);return}
+    P.mode=m;slot.querySelectorAll("[data-m=pen],[data-m=er]").forEach(b=>b.classList.toggle("on",b.dataset.m===m))});
+}
+
+/* ---------- routing & events ---------- */
+function view(){const h=location.hash.replace("#","");if(h==="keputusan")return"R";const m=h.match(/^bahagian-([abcd])$/);return m?m[1].toUpperCase():"A"}
+function route(){Object.keys(pads).forEach(k=>delete pads[k]);render(view());tabs();window.scrollTo(0,0)}
+document.getElementById("main").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o){const id=o.dataset.q;if(st.ok[id])return;st.ans[id]=o.dataset.v;delete st.bad[id];save();
+    o.parentNode.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",b===o));
+    const q=o.closest(".q");q.classList.remove("bad");q.querySelector(".st").outerHTML='<span class="st"></span>';return}
+  const p=e.target.closest("[data-pad]");if(p)openPad(p.dataset.pad,document.getElementById("pad_"+p.dataset.pad));
+});
+document.getElementById("main").addEventListener("input",e=>{const id=e.target.dataset.id;if(!id)return;st.ans[id]=e.target.value;save();
+  if(st.bad[id]!==undefined){delete st.bad[id];const r=e.target.closest(".row");r.classList.remove("bad");r.querySelector(".st").outerHTML='<span class="st"></span>'}});
+document.getElementById("semak").onclick=semak;
+for(const f of["nama","kelas"]){const el=document.getElementById(f);el.value=st[f]||"";el.addEventListener("input",()=>{st[f]=el.value;save()})}
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
